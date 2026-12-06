@@ -4,6 +4,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { main, parseArgs } from '../skills/tongji-online/scripts/run.mjs';
 
 test('login defaults to QR, password is a presentation preference, no secrets accepted', () => {
@@ -31,8 +32,8 @@ test('missing session is an actionable failure; status does not claim a login', 
 });
 
 test('process output is JSON and never repeats invalid secret arguments', () => {
-  const path = new URL('../skills/tongji-online/scripts/run.mjs',import.meta.url);
-  const result = spawnSync(process.execPath,[path.pathname,'auth','login','--password','PRIVATE_PASSWORD'],{encoding:'utf8'});
+  const path = fileURLToPath(new URL('../skills/tongji-online/scripts/run.mjs', import.meta.url));
+  const result = spawnSync(process.execPath,[path,'auth','login','--password','PRIVATE_PASSWORD'],{encoding:'utf8'});
   assert.equal(result.status,1);
   assert.equal(JSON.parse(result.stdout).error.code,'INVALID_ARGUMENT');
   assert.equal((result.stdout+result.stderr).includes('PRIVATE_PASSWORD'),false);
