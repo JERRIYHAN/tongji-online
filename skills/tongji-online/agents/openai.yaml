@@ -1,3 +1,3 @@
 interface:
   display_name: "Tongji Online · 同济校园助手"
-  short_description: "本机扫码登录同济校园，查询Canvas作业、图书馆馆藏借阅和本科课表"
+  short_description: "查询同济课程、图书馆、拼车和闲置，起草邮件并在确认后发送"

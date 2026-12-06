@@ -87,8 +87,12 @@ node scripts/run.mjs doctor
 | 🏫 一网通办 | 搜索校园事项，定位办事指南和目标系统 |
 | 🪪 一卡通 | 查询校园卡余额与消费流水，定位宿舍缴费、挂失／解挂和查询密码修改入口 |
 | 🏸 体育场馆 | 按校区和运动查找场馆，查询预约时段、办理预约及查看订单 |
+| ✉️ 同济邮箱 | 起草新邮件或回复，确认后通过 SMTP 发送，通过 IMAP 或 POP3 查阅来信 |
+| 🚗 拼车与闲置 | 按日期和路线查拼车，按关键词查在售或求购信息 |
 
 🪪 也可以直接说：“帮我查一下校园卡余额，再看看这个月的消费流水。”
+
+可试试“帮我起草一封给老师的请假邮件，先给我看草稿”“查周五嘉定到虹桥 T2 的拼车”或“查嘉定校区在售的台灯”。同济邮箱用本机 SMTP 凭据验证登录，发信前确认最终版本。拼车闲置通过浏览器查询。
 
 ## 使用案例
 
@@ -255,6 +259,8 @@ node scripts/run.mjs auth login --service education
 | [一网通办](skills/tongji-online/references/service-hall.md) | 校园办事入口与服务目录 |
 | [一卡通](skills/tongji-online/references/campus-card.md) | 服务中心七项功能、余额与流水查询、宿舍缴费入口 |
 | [体育场馆](skills/tongji-online/references/stadium.md) | 场馆、时段、规则和订单流程 |
+| [同济邮箱](skills/tongji-online/references/mail.md) | SMTP 发信、IMAP／POP3 收信和 Webmail 备用流程 |
+| [TJ一起走和 TJ一起淘](skills/tongji-online/references/tj-together.md) | 拼车与闲置的筛选、结果和原帖定位 |
 | [贡献指南](CONTRIBUTING.md) | 探索新网站、反馈问题、提交改进 |
 
 <details>
