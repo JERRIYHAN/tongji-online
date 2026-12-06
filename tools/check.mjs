@@ -13,7 +13,9 @@ if (/\[TODO|FIXME|placeholder/i.test(skill)) throw new Error('Unfinished skill t
 for (const match of skill.matchAll(/\]\((references\/[^)]+)\)/g)) await readFile(join(skillRoot, match[1]));
 const pkg = JSON.parse(await readFile(join(skillRoot, 'package.json'), 'utf8'));
 const lock = JSON.parse(await readFile(join(skillRoot, 'package-lock.json'), 'utf8'));
-if (lock.packages[''].dependencies['playwright-core'] !== pkg.dependencies['playwright-core']) throw new Error('Lockfile mismatch');
+for (const [name, version] of Object.entries(pkg.dependencies)) {
+  if (lock.packages[''].dependencies[name] !== version) throw new Error(`Lockfile mismatch: ${name}`);
+}
 const help = spawnSync(process.execPath, [join(skillRoot,'scripts','run.mjs'),'help'], { cwd:projectRoot, encoding:'utf8' });
 if (help.status !== 0 || JSON.parse(help.stdout).data.version !== pkg.version) throw new Error('Version/help mismatch');
 console.log(`通过：${files.length} 个分发文件、脚本语法、引用、锁文件与命令入口。`);

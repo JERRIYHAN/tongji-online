@@ -3,11 +3,15 @@
   "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "同济大学 Canvas、图书馆与本科教务本地认证和只读查询 skill",
+  "description": "同济大学校园服务查询与本地邮件收发 skill",
   "engines": {
     "node": ">=22"
   },
   "dependencies": {
+    "imapflow": "2.12.2",
+    "mailparser": "3.15.2",
+    "node-pop3": "0.15.5",
+    "nodemailer": "10.6.3",
     "playwright-core": "1.64.1"
   }
 }
